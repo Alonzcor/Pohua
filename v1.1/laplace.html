@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformada de Laplace - Pohua</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- KaTeX para renderizado de fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+            ],
+            throwOnError: false
+          });"></script>
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button id="menu-toggle" class="btn-icon" aria-label="Abrir menú">☰</button>
+      <span class="site-title">Pohua</span>
+    </div>
+    <div class="nav-right">
+      <span class="badge">Ingeniería Práctica</span>
+    </div>
+  </header>
+
+  <div class="layout-container">
+    <!-- Menú lateral de navegación (Sidebar) -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <h3>Inicio</h3>
+          <ul>
+            <li>
+              <a href="index_pohua.html">
+                <span>Introducción y Mapa</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>1. Matemáticas y Modelado</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Ecuaciones Diferenciales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="laplace.html" class="active">
+                <span>Transformada de Laplace</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Polos, Ceros y Estabilidad</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>2. Electrónica Analógica</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Impedancias y Fasores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Amplificadores Operacionales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Transistores (BJT y MOSFET)</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Conversión AC a DC</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>3. Señales y Filtros</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Acondicionamiento</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Analógicos</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Digitales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>4. Sistemas y Control</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Linealización de Sistemas</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Controladores PID</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Accionamiento de Actuadores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main class="main-content">
+      <article class="content-body">
+        <header class="article-header">
+          <p class="breadcrumb">1. Matemáticas y Modelado / Transformada de Laplace</p>
+          <h1 class="underlined-title">Transformada de Laplace: La Intuición Detrás de los Polos</h1>
+        </header>
+
+        <!-- Sección 1: Intuición principal -->
+        <section class="section">
+          <h2>1. ¿Por qué usar exponenciales en sistemas y control?</h2>
+          <p>En ingeniería, casi todos los sistemas físicos (circuitos RC, motores, sensores, administración de fármacos) se describen mediante <strong>ecuaciones diferenciales</strong>, es decir, ecuaciones que relacionan una señal con sus derivadas o velocidades de cambio.</p>
+          <p>La función exponencial $z(t) = e^{st}$ es la herramienta favorita porque es la única función cuya derivada es proporcional a ella misma:</p>
+          <div class="math-block">
+            $$\frac{d}{dt}\left(e^{st}\right) = s \, e^{st}$$
+          </div>
+          <p>Esto convierte el cálculo diferencial (derivar e integrar) en simple álgebra (multiplicar y dividir por $s$). La <strong>Transformada de Laplace</strong> toma una señal en el tiempo $f(t)$ y la proyecta sobre estas exponenciales:</p>
+          <div class="math-block">
+            $$F(s) = \mathcal{L}\{f(t)\} = \int_{0}^{\infty} f(t) e^{-st} \, dt$$
+          </div>
+        </section>
+
+        <!-- Sección 2: Qué significa un polo -->
+        <section class="section">
+          <h2>2. ¿Qué significa realmente un "Polo" $s = r + j\omega$?</h2>
+          <p>Un <strong>polo</strong> es un punto en el plano complejo $s = r + j\omega$ que representa directamente una respuesta exponencial en el tiempo: $z(t) = e^{(r + j\omega)t} = e^{rt} \cdot e^{j\omega t}$.</p>
+          <p>Cada componente del polo controla un comportamiento físico distinto:</p>
+
+          <div class="callout callout-info">
+            <strong>Parte Real ($r$): Crecimiento o Decrecimiento ($e^{rt}$)</strong>
+            <p>Controla qué pasa con la amplitud a lo largo del tiempo:
+              <br>• Si $r &lt; 0$ (semiplano izquierdo): la señal <strong>decrece</strong> exponencialmente a cero (sistema estable).
+              <br>• Si $r &gt; 0$ (semiplano derecho): la señal <strong>crece</strong> sin límite hacia infinito (sistema inestable).
+              <br>• Si $r = 0$ (sobre el eje imaginario): la amplitud se mantiene constante.</p>
+          </div>
+
+          <div class="callout callout-warning">
+            <strong>Parte Imaginaria ($\omega$): Oscilación ($e^{j\omega t}$)</strong>
+            <p>Controla la rotación en el plano complejo, que vista en el eje real produce ondas senoidales y cosenoidales:
+              <br>• Si $\omega = 0$ (polo real puro): no hay rotación ni oscilación, solo una exponencial pura creciente o decreciente.
+              <br>• Si $\omega \neq 0$ (polo imaginario o complejo): el vector gira a velocidad angular $\omega$ rad/s, generando oscilaciones ($\cos(\omega t)$ y $\sin(\omega t)$).</p>
+          </div>
+        </section>
+
+        <!-- Sección 3: Simulador 1 (Plano Complejo Dinámico) -->
+        <section class="section">
+          <h2>3. Simulador Interactivo: Polo en el Plano Complejo</h2>
+          <p>Mueve la <strong>Parte Real ($r$)</strong>, la <strong>Parte Imaginaria ($\omega$)</strong> y el <strong>Tiempo ($t$)</strong> para observar cómo cambian simultáneamente el vector de posición $z(t)$ y su vector de velocidad $dz/dt$, la trayectoria histórica en el plano complejo y la señal real en el tiempo $\Re\{z(t)\}$.</p>
+
+          <div class="sim-card">
+            <div class="sim-presets">
+              <span class="preset-label">Casos rápidos:</span>
+              <button type="button" class="preset-btn" data-r="-0.5" data-w="0">Polo Real Estable ($r=-0.5, \omega=0$)</button>
+              <button type="button" class="preset-btn" data-r="0.2" data-w="0">Polo Real Inestable ($r=0.2, \omega=0$)</button>
+              <button type="button" class="preset-btn" data-r="0" data-w="2">Imaginario Puro ($r=0, \omega=2$)</button>
+              <button type="button" class="preset-btn" data-r="-0.3" data-w="2">Complejo Amortiguado ($r=-0.3, \omega=2$)</button>
+            </div>
+
+            <div class="sim-grid-3">
+              <div class="canvas-box">
+                <div class="canvas-title" id="title-vectors">Vectores: Posición y Velocidad (t = 0.00 s)</div>
+                <canvas id="cv-vectors" width="320" height="320"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-blue"></i> Posición $z(t)$</span>
+                  <span class="leg-item"><i class="dot dot-orange"></i> Velocidad $dz/dt$</span>
+                </div>
+              </div>
+
+              <div class="canvas-box">
+                <div class="canvas-title" id="title-trace">Trayectoria Histórica en $\mathbb{C}$</div>
+                <canvas id="cv-trace" width="320" height="320"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-green"></i> Trazo $z(t)$</span>
+                  <span class="leg-item"><i class="dot dot-red"></i> Punto actual</span>
+                </div>
+              </div>
+
+              <div class="canvas-box">
+                <div class="canvas-title" id="title-time">Señal en el Tiempo: $\Re\{z(t)\} = 1.00$</div>
+                <canvas id="cv-time" width="320" height="320"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-green"></i> $\Re\{z(t)\} = e^{rt}\cos(\omega t)$</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-row">
+                <label for="sld-t">Tiempo $t$ (s):</label>
+                <input type="range" id="sld-t" min="0" max="12.566" step="0.05" value="3.14">
+                <input type="number" id="num-t" min="0" max="12.566" step="0.05" value="3.14" class="num-input">
+                <button type="button" id="btn-play-laplace" class="btn-action">▶ Play</button>
+              </div>
+
+              <div class="control-row">
+                <label for="sld-r">Parte Real $r$:</label>
+                <input type="range" id="sld-r" min="-2" max="1" step="0.05" value="-0.3">
+                <input type="number" id="num-r" min="-5" max="5" step="0.05" value="-0.3" class="num-input">
+                <span class="control-hint" id="hint-r">Decrece (Estable)</span>
+              </div>
+
+              <div class="control-row">
+                <label for="sld-w">Parte Imag. $\omega$ (rad/s):</label>
+                <input type="range" id="sld-w" min="-10" max="10" step="0.1" value="2.0">
+                <input type="number" id="num-w" min="-20" max="20" step="0.1" value="2.0" class="num-input">
+                <span class="control-hint" id="hint-w">Oscila</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 4: Definición formal con Series de Taylor -->
+        <section class="section">
+          <h2>4. ¿Por qué $e^{it}$ es una rotación? (Series de Taylor)</h2>
+          <p>Para entender de forma rigurosa por qué un exponente imaginario genera senos y cosenos, partimos de la serie de Taylor de la función exponencial real $e^x$ alrededor de $x = 0$:</p>
+          <div class="math-block">
+            $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \frac{x^5}{5!} + \cdots$$
+          </div>
+          <p>Si sustituimos $x = it$ (recordando que $i^2 = -1$, $i^3 = -i$, $i^4 = 1$), cada término de la suma se convierte en un pequeño vector que gira $90^\circ$ respecto al anterior:</p>
+          <div class="math-block">
+            $$e^{it} = \sum_{n=0}^{\infty} \frac{(it)^n}{n!} = 1 + it - \frac{t^2}{2!} - i\frac{t^3}{3!} + \frac{t^4}{4!} + i\frac{t^5}{5!} - \cdots$$
+          </div>
+          <p>Al separar los términos reales de los imaginarios, obtenemos exactamente las series de Taylor del coseno y del seno (<strong>Fórmula de Euler</strong>):</p>
+          <div class="math-block">
+            $$e^{it} = \underbrace{\left(1 - \frac{t^2}{2!} + \frac{t^4}{4!} - \cdots\right)}_{\cos(t)} + i\underbrace{\left(t - \frac{t^3}{3!} + \frac{t^5}{5!} - \cdots\right)}_{\sin(t)}$$
+          </div>
+        </section>
+
+        <!-- Sección 5: Simulador 2 (Serie de Taylor de e^{it}) -->
+        <section class="section">
+          <h2>5. Simulador Interactivo: Serie de Taylor de $e^{it}$</h2>
+          <p>Observa cómo al sumar los vectores individuales $\frac{(it)^n}{n!}$ uno tras otro (punta con cola) en el plano complejo, la suma resultante converge exactamente al punto $e^{it}$ sobre la circunferencia unitaria.</p>
+
+          <div class="sim-card">
+            <div class="sim-grid-1">
+              <div class="canvas-box">
+                <div class="canvas-title" id="title-taylor">Aproximación de $e^{it}$ en el plano complejo | $t = 1.05\text{ rad} (60.0^\circ)$</div>
+                <canvas id="cv-taylor" width="540" height="440"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-blue"></i> Términos $\frac{(it)^n}{n!}$</span>
+                  <span class="leg-item"><i class="dot dot-orange"></i> Vector suma resultante</span>
+                  <span class="leg-item"><i class="dot dot-green"></i> Arco y valor exacto $e^{it}$</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-row">
+                <label for="sld-taylor-t">Ángulo $t$ (rad):</label>
+                <input type="range" id="sld-taylor-t" min="0" max="6.283" step="0.02" value="1.047">
+                <span class="val-readout" id="lbl-taylor-t">1.05 rad (60.0°)</span>
+              </div>
+
+              <div class="control-row">
+                <label for="sld-taylor-n">Términos $N$:</label>
+                <input type="range" id="sld-taylor-n" min="1" max="20" step="1" value="20">
+                <span class="val-readout" id="lbl-taylor-n">N = 20</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 6: Recurso en Video (Playlist de 3Blue1Brown) -->
+        <section class="section">
+          <h2>6. Recurso Recomendado: Ecuaciones Diferenciales (3Blue1Brown)</h2>
+          <p>Estos simuladores están inspirados en la intuición visual de la serie <em>Differential Equations</em> de 3Blue1Brown. Puedes explorar la lista completa aquí:</p>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/videoseries?list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6"
+                title="Ecuaciones Diferenciales - 3Blue1Brown"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-footer">
+              <span>Serie completa: <strong>Ecuaciones Diferenciales (3Blue1Brown)</strong></span>
+              <a href="https://youtube.com/playlist?list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6&si=rh5M7o3RkPKdPO6p"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-youtube">
+                Abrir en YouTube ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer">
+        <p>Pohua • Cuaderno de Ingeniería Práctica, Circuitos y Control</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="laplace_sim.js"></script>
+</body>
+</html>

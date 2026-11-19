@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pohua - Ingeniería Práctica, Circuitos y Control</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- KaTeX para renderizado de fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+            ],
+            throwOnError: false
+          });"></script>
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button id="menu-toggle" class="btn-icon" aria-label="Abrir menú">☰</button>
+      <span class="site-title">Pohua</span>
+    </div>
+    <div class="nav-right">
+      <span class="badge">Ingeniería Práctica</span>
+    </div>
+  </header>
+
+  <div class="layout-container">
+    <!-- Menú lateral de navegación (Sidebar) -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <h3>Inicio</h3>
+          <ul>
+            <li>
+              <a href="index_pohua.html" class="active">
+                <span>Introducción y Mapa</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>1. Matemáticas y Modelado</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Ecuaciones Diferenciales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="laplace.html">
+                <span>Transformada de Laplace</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Polos, Ceros y Estabilidad</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>2. Electrónica Analógica</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Impedancias y Fasores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Amplificadores Operacionales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Transistores (BJT y MOSFET)</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Conversión AC a DC</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>3. Señales y Filtros</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Acondicionamiento</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Analógicos</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Digitales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>4. Sistemas y Control</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Linealización de Sistemas</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Controladores PID</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Accionamiento de Actuadores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main class="main-content">
+      <article class="content-body">
+        <header class="article-header">
+          <p class="breadcrumb">Inicio / Plantilla Base</p>
+          <h1 class="underlined-title">Pohua: Cuaderno de Ingeniería</h1>
+        </header>
+
+        <section class="section">
+          <p>Bienvenido a Pohua. Esta plataforma recopila conceptos, análisis y circuitos sobre sistemas de control, electrónica analógica, filtrado y modelado dinámico con soporte nativo de matemáticas en LaTeX.</p>
+        </section>
+
+        <section class="section">
+          <h2>Fórmulas Matemáticas en Línea y en Bloque</h2>
+          <p>La transformada unilateral de Laplace se define como:</p>
+          <div class="math-block">
+            $$F(s) = \mathcal{L}\{f(t)\} = \int_{0}^{\infty} f(t) e^{-st} \, dt$$
+          </div>
+
+          <p>Y la función de transferencia canónica de un sistema lineal de segundo orden es:</p>
+          <div class="math-block">
+            $$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Bloques de Notas y Definiciones Técnicas</h2>
+          <div class="callout callout-info">
+            <strong>Definición Clave:</strong>
+            <p>La impedancia de un capacitor en el dominio de Laplace es $Z_C(s) = \frac{1}{Cs}$, mientras que para un inductor es $Z_L(s) = Ls$.</p>
+          </div>
+
+          <div class="callout callout-warning">
+            <strong>Criterio Práctico:</strong>
+            <p>Al diseñar etapas de filtrado activo con OpAmps, verificar el producto ganancia-ancho de banda (GBW) del integrado antes de fijar las frecuencias de corte.</p>
+          </div>
+        </section>
+
+        <!-- Sección de esquema de circuito real mediante SVG vectorial -->
+        <section class="section">
+          <h2>Esquema de Circuito de Ejemplo: Filtro Pasa-Bajas RC</h2>
+          <p>Los esquemas se pueden dibujar directamente con código vectorial (SVG) para que nunca pierdan nitidez y se adapten automáticamente al modo oscuro:</p>
+          
+          <div class="circuit-container">
+            <svg viewBox="0 0 420 180" class="circuit-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="70" r="4" fill="#FF7A45" />
+              <text x="35" y="55" fill="#F3F4F6" font-weight="bold" font-size="14" font-family="sans-serif">Vin</text>
+              <line x1="44" y1="70" x2="100" y2="70" stroke="#F3F4F6" stroke-width="2.5" />
+              <polyline points="100,70 108,58 120,82 132,58 144,82 156,58 164,70" fill="none" stroke="#F3F4F6" stroke-width="2.5" stroke-linejoin="round" />
+              <text x="127" y="45" fill="#10B981" font-weight="bold" font-size="14" font-family="sans-serif">R</text>
+              <line x1="164" y1="70" x2="250" y2="70" stroke="#F3F4F6" stroke-width="2.5" />
+              <circle cx="250" cy="70" r="3.5" fill="#10B981" />
+              <line x1="250" y1="70" x2="250" y2="105" stroke="#F3F4F6" stroke-width="2.5" />
+              <line x1="230" y1="105" x2="270" y2="105" stroke="#F3F4F6" stroke-width="3" />
+              <line x1="230" y1="115" x2="270" y2="115" stroke="#F3F4F6" stroke-width="3" />
+              <text x="280" y="114" fill="#10B981" font-weight="bold" font-size="14" font-family="sans-serif">C</text>
+              <line x1="250" y1="115" x2="250" y2="140" stroke="#F3F4F6" stroke-width="2.5" />
+              <line x1="235" y1="140" x2="265" y2="140" stroke="#F3F4F6" stroke-width="2.5" />
+              <line x1="240" y1="146" x2="260" y2="146" stroke="#F3F4F6" stroke-width="2" />
+              <line x1="245" y1="152" x2="255" y2="152" stroke="#F3F4F6" stroke-width="1.5" />
+              <line x1="250" y1="70" x2="360" y2="70" stroke="#F3F4F6" stroke-width="2.5" />
+              <circle cx="360" cy="70" r="4" fill="#FF7A45" />
+              <text x="350" y="55" fill="#F3F4F6" font-weight="bold" font-size="14" font-family="sans-serif">Vout</text>
+            </svg>
+            <p class="circuit-caption">Circuito pasivo de primer orden: $H(s) = \frac{V_{out}(s)}{V_{in}(s)} = \frac{1}{1 + RCs}$</p>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer">
+        <p>Pohua • Cuaderno de Ingeniería Práctica, Circuitos y Control</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
