@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtros Analógicos - Pohua</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- KaTeX para renderizado de fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+            ],
+            throwOnError: false
+          });"></script>
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button id="menu-toggle" class="btn-icon" aria-label="Abrir menú">☰</button>
+      <span class="site-title">Pohua</span>
+    </div>
+    <div class="nav-right">
+      <span class="badge">Ingeniería Práctica</span>
+    </div>
+  </header>
+
+  <div class="layout-container">
+    <!-- Menú lateral de navegación (Sidebar) -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <h3>Inicio</h3>
+          <ul>
+            <li>
+              <a href="index_pohua.html">
+                <span>Introducción y Mapa</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>1. Matemáticas y Modelado</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Ecuaciones Diferenciales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="laplace.html">
+                <span>Transformada de Laplace</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Polos, Ceros y Estabilidad</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>2. Electrónica Analógica</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Impedancias y Fasores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Amplificadores Operacionales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Transistores (BJT y MOSFET)</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Conversión AC a DC</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>3. Señales y Filtros</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Acondicionamiento</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="filtros_analogicos.html" class="active">
+                <span>Filtros Analógicos</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Digitales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>4. Sistemas y Control</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Linealización de Sistemas</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Controladores PID</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Accionamiento de Actuadores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main class="main-content">
+      <article class="content-body">
+        <header class="article-header">
+          <p class="breadcrumb">3. Señales y Filtros / Filtros Analógicos</p>
+          <h1 class="underlined-title">Filtros Analógicos: De la Intuición al Circuito RC</h1>
+        </header>
+
+        <!-- Sección 1: Derivada e Integral -->
+        <section class="section">
+          <h2>1. Los filtros más básicos: Derivada e Integral</h2>
+          <p>Antes de armar un circuito, piensa qué le hacen el cálculo diferencial e integral a una señal senoidal $\sin(\omega t)$:</p>
+          <div class="math-block">
+            $$\sin(\omega t) \xrightarrow{\;\frac{d}{dt}\;} \omega \cos(\omega t) \qquad\qquad \sin(\omega t) \xrightarrow{\;\int dt\;} -\frac{1}{\omega}\cos(\omega t)$$
+          </div>
+          <div class="callout callout-info">
+            <strong>¿Por qué actúan como filtros (sin control de ganancia)?</strong>
+            <p>• La <strong>derivada</strong> ($\mathcal{L} \to s$) multiplica la amplitud por $\omega$: atenúa frecuencias bajas, pero crece sin límite conforme sube $\omega$ (<strong>cero</strong> en $s=0$).<br>
+               • La <strong>integral</strong> ($\mathcal{L} \to \frac{1}{s}$) divide la amplitud entre $\omega$: deja pasar frecuencias bajas, pero explota a infinito cuando $\omega \to 0$ (<strong>polo</strong> en $s=0$).</p>
+          </div>
+        </section>
+
+        <!-- Sección 2: Visión 3D y Corte de Fourier -->
+        <section class="section">
+          <h2>2. Visión Tridimensional: Conos, Embudo y Corte de Fourier</h2>
+          <p>Si graficamos la magnitud $|H(s)|$ sobre todo el plano complejo $s = \sigma + j\omega$, aparece un paisaje en 3D:</p>
+          <p>• Un <strong>Cero</strong> forma un <strong>cono</strong> que toca el suelo (ganancia $= 0$).<br>
+             • Un <strong>Polo</strong> forma un <strong>embudo</strong> o pico que explota hacia el infinito.</p>
+          <p>La <strong>respuesta en frecuencia (Fourier)</strong> que medimos en el laboratorio es simplemente <strong>rebanar ese paisaje 3D justo sobre el eje imaginario ($s = j\omega$)</strong>, desde $\omega = 0$ hasta $\infty$.</p>
+        </section>
+
+        <!-- Sección 3: Simulador Unificado -->
+        <section class="section">
+          <h2>3. Simulador Compacto: Del Paisaje 3D a Fourier</h2>
+          <p>Alterna entre los operadores ideales y los circuitos RC reales para ver cómo mover un polo a $s = -\omega_c$ logra <strong>controlar la ganancia máxima en $1$</strong> y dar forma al filtro:</p>
+
+          <div class="sim-card">
+            <div class="sim-presets" id="filter-modes">
+              <span class="preset-label">Sistema:</span>
+              <button type="button" class="preset-btn active" data-mode="lpf">Pasa-Bajas RC</button>
+              <button type="button" class="preset-btn" data-mode="hpf">Pasa-Altas RC</button>
+              <button type="button" class="preset-btn" data-mode="int">Integral ($1/s$)</button>
+              <button type="button" class="preset-btn" data-mode="der">Derivada ($s$)</button>
+            </div>
+
+            <div class="sim-grid-3">
+              <div class="canvas-box">
+                <div class="canvas-title">1. Paisaje 3D $|H(s)|$</div>
+                <canvas id="cv-3d" width="320" height="290"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-green"></i> Corte $j\omega$ (Fourier)</span>
+                </div>
+              </div>
+
+              <div class="canvas-box">
+                <div class="canvas-title">2. Plano $s$ (Polos y Ceros)</div>
+                <canvas id="cv-pz" width="320" height="290"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-red"></i> Polo (✕)</span>
+                  <span class="leg-item"><i class="dot dot-blue"></i> Cero (○)</span>
+                </div>
+              </div>
+
+              <div class="canvas-box">
+                <div class="canvas-title" id="title-bode">3. Respuesta Fourier $|H(j\omega)|$</div>
+                <canvas id="cv-freq" width="320" height="290"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-green"></i> Ganancia $|H(j\omega)|$</span>
+                  <span class="leg-item"><i class="dot dot-orange"></i> Corte $\omega_c$</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-row">
+                <label for="sld-wc">Frecuencia de corte $\omega_c = \frac{1}{RC}$:</label>
+                <input type="range" id="sld-wc" min="0.5" max="4.0" step="0.1" value="1.5">
+                <span class="val-readout" id="lbl-wc">1.5 rad/s</span>
+                <span class="control-hint" id="lbl-tf">H(s) = ωc / (s + ωc)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 4: Circuitos RC de Primer Orden -->
+        <section class="section">
+          <h2>4. Circuitos Reales de Primer Orden ($\omega_c = \frac{1}{RC}$)</h2>
+          <p>En la práctica, para evitar que la ganancia explote o crezca sin control, colocamos un polo estable en $s = -\omega_c$ usando una resistencia $R$ y un capacitor $C$ (donde $i = C\frac{dV}{dt}$ y $Z_C = \frac{1}{sC}$):</p>
+
+          <div class="circuit-grid-2">
+            <!-- Pasa-Bajas RC -->
+            <div class="circuit-container">
+              <h3 class="circuit-sub">Pasa-Bajas RC</h3>
+              <svg viewBox="0 0 340 160" class="circuit-svg" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="60" r="4" fill="#FF7A45" />
+                <text x="22" y="45" fill="#F3F4F6" font-weight="bold" font-size="13" font-family="sans-serif">Vi</text>
+                <line x1="34" y1="60" x2="80" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <polyline points="80,60 88,49 98,71 108,49 118,71 128,49 136,60" fill="none" stroke="#F3F4F6" stroke-width="2.2" stroke-linejoin="round" />
+                <text x="103" y="38" fill="#10B981" font-weight="bold" font-size="13" font-family="sans-serif">R</text>
+                <line x1="136" y1="60" x2="210" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <circle cx="210" cy="60" r="3.5" fill="#10B981" />
+                <line x1="210" y1="60" x2="210" y2="92" stroke="#F3F4F6" stroke-width="2.2" />
+                <line x1="192" y1="92" x2="228" y2="92" stroke="#F3F4F6" stroke-width="2.8" />
+                <line x1="192" y1="101" x2="228" y2="101" stroke="#F3F4F6" stroke-width="2.8" />
+                <text x="236" y="101" fill="#10B981" font-weight="bold" font-size="13" font-family="sans-serif">C</text>
+                <line x1="210" y1="101" x2="210" y2="124" stroke="#F3F4F6" stroke-width="2.2" />
+                <line x1="196" y1="124" x2="224" y2="124" stroke="#F3F4F6" stroke-width="2.2" />
+                <line x1="201" y1="130" x2="219" y2="130" stroke="#F3F4F6" stroke-width="1.8" />
+                <line x1="205" y1="136" x2="215" y2="136" stroke="#F3F4F6" stroke-width="1.4" />
+                <line x1="210" y1="60" x2="295" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <circle cx="295" cy="60" r="4" fill="#FF7A45" />
+                <text x="287" y="45" fill="#F3F4F6" font-weight="bold" font-size="13" font-family="sans-serif">Vo</text>
+              </svg>
+              <p class="circuit-caption">
+                $$H(s) = \frac{1}{sRC + 1} = \frac{\omega_c}{s + \omega_c}$$
+                Sin ceros • Polo en $s = -\omega_c$<br>
+                <em>En DC la ganancia es $1$; al subir $\omega$, el voltaje cae.</em>
+              </p>
+            </div>
+
+            <!-- Pasa-Altas RC -->
+            <div class="circuit-container">
+              <h3 class="circuit-sub">Pasa-Altas RC</h3>
+              <svg viewBox="0 0 340 160" class="circuit-svg" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="60" r="4" fill="#FF7A45" />
+                <text x="22" y="45" fill="#F3F4F6" font-weight="bold" font-size="13" font-family="sans-serif">Vi</text>
+                <line x1="34" y1="60" x2="100" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <!-- Capacitor en serie -->
+                <line x1="100" y1="42" x2="100" y2="78" stroke="#F3F4F6" stroke-width="2.8" />
+                <line x1="110" y1="42" x2="110" y2="78" stroke="#F3F4F6" stroke-width="2.8" />
+                <text x="99" y="34" fill="#10B981" font-weight="bold" font-size="13" font-family="sans-serif">C</text>
+                <line x1="110" y1="60" x2="210" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <circle cx="210" cy="60" r="3.5" fill="#10B981" />
+                <!-- Resistencia a tierra -->
+                <line x1="210" y1="60" x2="210" y2="76" stroke="#F3F4F6" stroke-width="2.2" />
+                <polyline points="210,76 200,82 220,90 200,98 220,106 200,114 210,120" fill="none" stroke="#F3F4F6" stroke-width="2.2" stroke-linejoin="round" />
+                <text x="228" y="102" fill="#10B981" font-weight="bold" font-size="13" font-family="sans-serif">R</text>
+                <line x1="210" y1="120" x2="210" y2="128" stroke="#F3F4F6" stroke-width="2.2" />
+                <line x1="196" y1="128" x2="224" y2="128" stroke="#F3F4F6" stroke-width="2.2" />
+                <line x1="201" y1="134" x2="219" y2="134" stroke="#F3F4F6" stroke-width="1.8" />
+                <line x1="205" y1="140" x2="215" y2="140" stroke="#F3F4F6" stroke-width="1.4" />
+                <line x1="210" y1="60" x2="295" y2="60" stroke="#F3F4F6" stroke-width="2.2" />
+                <circle cx="295" cy="60" r="4" fill="#FF7A45" />
+                <text x="287" y="45" fill="#F3F4F6" font-weight="bold" font-size="13" font-family="sans-serif">Vo</text>
+              </svg>
+              <p class="circuit-caption">
+                $$H(s) = \frac{sRC}{sRC + 1} = \frac{s}{s + \omega_c}$$
+                Cero en $s = 0$ • Polo en $s = -\omega_c$<br>
+                <em>Bloquea DC ($s=0$) y limita la ganancia alta a $1$.</em>
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer">
+        <p>Pohua • Cuaderno de Ingeniería Práctica, Circuitos y Control</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="filtros_sim.js"></script>
+</body>
+</html>
