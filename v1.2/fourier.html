@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformada de Fourier y Señales - Pohua</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- KaTeX para renderizado de fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, {
+            delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false},
+              {left: '\\(', right: '\\)', display: false},
+              {left: '\\[', right: '\\]', display: true}
+            ],
+            throwOnError: false
+          });"></script>
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button id="menu-toggle" class="btn-icon" aria-label="Abrir menú">☰</button>
+      <span class="site-title">Pohua</span>
+    </div>
+    <div class="nav-right">
+      <span class="badge">Ingeniería Práctica</span>
+    </div>
+  </header>
+
+  <div class="layout-container">
+    <!-- Menú lateral de navegación (Sidebar) -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <h3>Inicio</h3>
+          <ul>
+            <li>
+              <a href="index_pohua.html">
+                <span>Introducción y Mapa</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>1. Matemáticas y Modelado</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Ecuaciones Diferenciales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="fourier.html" class="active">
+                <span>Transformada de Fourier y Señales</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="laplace.html">
+                <span>Transformada de Laplace</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Polos, Ceros y Estabilidad</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>2. Electrónica Analógica</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Impedancias y Fasores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Amplificadores Operacionales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Transistores (BJT y MOSFET)</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Conversión AC a DC</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>3. Señales y Filtros</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Acondicionamiento</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="filtros_analogicos.html">
+                <span>Filtros Analógicos</span>
+                <span class="status-icon done-check" title="Completado">✓</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Filtros Digitales</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h3>4. Sistemas y Control</h3>
+          <ul>
+            <li>
+              <a href="#" class="pending">
+                <span>Linealización de Sistemas</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Controladores PID</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="pending">
+                <span>Accionamiento de Actuadores</span>
+                <span class="status-icon pending-cross" title="Tema pendiente">✕</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <main class="main-content">
+      <article class="content-body">
+        <header class="article-header">
+          <p class="breadcrumb">1. Matemáticas y Modelado / Transformada de Fourier y Señales</p>
+          <h1 class="underlined-title">Transformada de Fourier: Senoidales, Fase y Delta de Dirac</h1>
+        </header>
+
+        <!-- Sección 1: De cosenos a la Delta de Dirac -->
+        <section class="section">
+          <h2>1. ¿Cómo nace una Delta de Dirac a partir de senoidales?</h2>
+          <p>Si sumas <strong>cosenos</strong> de todas las frecuencias con la misma amplitud y fase cero, en $t = 0$ todos valen $\cos(0) = 1$ y se suman constructivamente hacia infinito, mientras que para cualquier $t \neq 0$ oscilan y se cancelan entre sí:</p>
+          <div class="math-block">
+            $$\delta(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{j\omega t}\,d\omega = \frac{1}{\pi}\int_{0}^{\infty} \cos(\omega t)\,d\omega$$
+          </div>
+          <p><em>(Si en su lugar sumaras senos $\sin(\omega t)$, obtendrías $0$ porque el seno es una función impar y sus áreas se anulan).</em></p>
+
+          <div class="callout callout-info">
+            <strong>¿Qué pasa en la práctica si truncas o discretizas la suma?</strong>
+            <p>• <strong>Suma finita hasta $\Omega_{\max}$ (truncamiento):</strong> Aparece una función $\text{sinc}$ con lóbulos laterales cuyo pico central mide $\frac{\Omega_{\max}}{\pi}$ y ancho $\frac{2\pi}{\Omega_{\max}}$.<br>
+               • <strong>Suma discreta con paso $\Delta\omega$:</strong> En lugar de un único pulso aislado, obtienes un <strong>peine de Dirac</strong> periódico cada $T = \frac{2\pi}{\Delta\omega}$. Conforme haces $\Delta\omega \to 0$, los picos vecinos se alejan hacia $\pm\infty$ y dejan solo la delta central.</p>
+          </div>
+        </section>
+
+        <!-- Sección 2: Simulador Interactivo -->
+        <section class="section">
+          <h2>2. Simulador Interactivo: Convergencia a la Delta de Dirac</h2>
+          <p>Ajusta el <strong>número de cosenos ($N$)</strong> y el <strong>paso de frecuencia ($\Delta\omega$)</strong> para ver cómo crece el pico en $t = 0$ y cómo se alejan las repeticiones periódicas al acercarte al caso continuo ($\Delta\omega \to 0$).</p>
+
+          <div class="sim-card">
+            <div class="sim-presets" id="dirac-presets">
+              <span class="preset-label">Casos rápidos:</span>
+              <button type="button" class="preset-btn" data-n="5" data-dw="1.0">Peine básico ($N=5, \Delta\omega=1.0$)</button>
+              <button type="button" class="preset-btn" data-n="40" data-dw="1.0">Peine agudo ($N=40, \Delta\omega=1.0$)</button>
+              <button type="button" class="preset-btn" data-n="100" data-dw="0.1">Delta aislada ($N=100, \Delta\omega=0.1$)</button>
+            </div>
+
+            <div class="sim-grid-1">
+              <div class="canvas-box" style="width: 100%;">
+                <div class="canvas-title" id="title-dirac">Suma de N = 5 cosenos | Δω = 1.00 rad/s (Ωmax = 5.0 rad/s)</div>
+                <canvas id="cv-dirac" width="840" height="340"></canvas>
+                <div class="canvas-legend">
+                  <span class="leg-item"><i class="dot dot-orange"></i> Suma escalada $\frac{\Delta\omega}{\pi}\sum \cos(n\Delta\omega\,t)$</span>
+                  <span class="leg-item" id="info-dirac-metrics" style="color: #10B981; font-weight: 600;">Altura en t=0: 1.59 | Distancia entre picos T = 6.28 s</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="control-row">
+                <label for="sld-dirac-n">Número de cosenos $N$:</label>
+                <input type="range" id="sld-dirac-n" min="1" max="150" step="1" value="5">
+                <span class="val-readout" id="lbl-dirac-n">N = 5</span>
+                <button type="button" id="btn-play-dirac" class="btn-action">▶ Animar N</button>
+              </div>
+
+              <div class="control-row">
+                <label for="sld-dirac-dw">Paso de frecuencia $\Delta\omega$ (rad/s):</label>
+                <input type="range" id="sld-dirac-dw" min="0.05" max="1.50" step="0.05" value="1.00">
+                <span class="val-readout" id="lbl-dirac-dw">1.00 rad/s</span>
+                <span class="control-hint" id="hint-dirac-dw">Picos cada 6.28 s</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 3: Fourier vs Laplace y Fase -->
+        <section class="section">
+          <h2>3. Transformada de Fourier ($j\omega$), Fase y Laplace ($s$)</h2>
+          <p>La Transformada de Fourier evalúa exactamente el mundo de Laplace sobre el eje imaginario ($s = j\omega$), analizando el <strong>estado estacionario</strong> de cada frecuencia:</p>
+          <div class="math-block">
+            $$X(\omega) = \int_{-\infty}^{\infty} x(t)e^{-j\omega t}\,dt \qquad\qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)e^{j\omega t}\,d\omega$$
+          </div>
+          <p>• <strong>¿Por qué el seno aparece con $j$?</strong> Multiplicar por $j$ equivale a rotar $90^\circ$ en el plano complejo. La parte real e imaginaria de $X(\omega)$ guardan el desfase de la señal respecto a un coseno puro ($\sin(\omega_0 t) = \cos(\omega_0 t - 90^\circ)$).<br>
+             • <strong>¿Cómo se visualiza la fase?</strong> Como $X(\omega)$ es complejo, en ingeniería se separa en dos gráficas (<strong>Diagrama de Bode</strong>: Magnitud $|X(\omega)|$ y Fase $\angle X(\omega)$) o se calcula geométricamente en el plano $s$ como $\sum \theta_{\text{ceros}} - \sum \theta_{\text{polos}}$.</p>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Herramienta</th>
+                <th>Dónde se usa</th>
+                <th>Qué revela</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fourier Continua (CFT)</strong></td>
+                <td>Teoría, papel y filtros ideales</td>
+                <td>Respuesta en frecuencia $H(j\omega)$ (derivada $= j\omega$, integral $= \frac{1}{j\omega}$).</td>
+              </tr>
+              <tr>
+                <td><strong>Fourier Discreta (DFT / FFT)</strong></td>
+                <td>Python, MATLAB, microcontroladores</td>
+                <td>Espectro real de señales muestreadas con $N$ muestras finitas.</td>
+              </tr>
+              <tr>
+                <td><strong>Laplace ($s = \sigma + j\omega$)</strong></td>
+                <td>Control y sistemas dinámicos</td>
+                <td>Estabilidad (polos en semiplano izquierdo/derecho) y transitorios.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Sección 4: Señal vs Sistema y Resonancia -->
+        <section class="section">
+          <h2>4. Señal vs. Sistema: Amplitud en Deltas y Resonancia</h2>
+          <p>Al transformar un coseno eterno $A\cos(\omega_0 t)$, su Transformada de Fourier son dos deltas: $A\pi[\delta(\omega + \omega_0) + \delta(\omega - \omega_0)]$. Aunque la altura sea infinita (porque dura un tiempo infinito y acumula energía infinita), su <strong>amplitud real $A$ en voltios vive en el área (peso) de la delta</strong> (en una FFT de ventana finita se vuelve un pico finito proporcional a $A$).</p>
+
+          <div class="callout callout-warning">
+            <strong>¿Cuándo explota realmente la salida? (Resonancia)</strong>
+            <p>• <strong>Polos en la señal $X(s)$:</strong> Si metes una senoidal a un filtro estable $H(s)$, sus polos en $\pm j\omega_0$ no hacen explotar el sistema; solo indican que la salida sigue oscilando escalada por $|H(j\omega_0)|$.<br>
+               • <strong>Polos en el sistema $H(s)$:</strong> Si el sistema tiene polos en $\pm j\omega_0$ (o muy cerca del eje imaginario) y lo excitas justo a esa frecuencia, $s = j\omega$ pasa pegado al polo ($|H(j\omega)| \propto \frac{1}{\text{distancia al polo}}$). Físicamente —como empujar un columpio a su ritmo natural o un circuito $RLC$ donde $X_L$ y $X_C$ se anulan— la energía se acumula ciclo tras ciclo generando <strong>resonancia</strong>.</p>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer">
+        <p>Pohua • Cuaderno de Ingeniería Práctica, Circuitos y Control</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="fourier_sim.js"></script>
+</body>
+</html>
